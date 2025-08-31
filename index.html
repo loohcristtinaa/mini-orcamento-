@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamentos Profissionais - Inovatech</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <header class="bg-blue-700 text-white p-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl font-bold">Inovatech Gráfica Rápida</h1>
+    <img src="assets/logo.png" alt="Logo" class="h-10">
+  </header>
+  <main class="max-w-4xl mx-auto p-6 bg-white shadow-lg mt-6 rounded-lg">
+    <h2 class="text-2xl font-semibold mb-4">Novo Orçamento</h2>
+    <form id="orcamentoForm" class="space-y-4">
+      <div class="flex gap-4">
+        <input class="border p-2 flex-1" type="text" id="cliente" placeholder="Nome do Cliente" required>
+        <input class="border p-2 w-32" type="date" id="data" required>
+      </div>
+      <textarea class="border p-2 w-full" id="descricao" placeholder="Observações" rows="2"></textarea>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="border p-2">Produto/Serviço</th>
+            <th class="border p-2">Quantidade</th>
+            <th class="border p-2">Valor Unitário (R$)</th>
+            <th class="border p-2">Subtotal (R$)</th>
+          </tr>
+        </thead>
+        <tbody id="itensTable"></tbody>
+      </table>
+      <button type="button" onclick="addItem()" class="bg-green-600 text-white px-4 py-2 rounded mt-2">Adicionar Item</button>
+      <div class="flex justify-end gap-4 mt-4">
+        <span class="font-bold">Total: R$ <span id="total">0.00</span></span>
+        <button type="button" onclick="gerarPDF()" class="bg-blue-700 text-white px-4 py-2 rounded">Gerar PDF</button>
+      </div>
+    </form>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
